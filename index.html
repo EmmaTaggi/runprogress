@@ -13,7 +13,6 @@
     <a class="brand" href="#" aria-label="RunProgress home"><span class="brand-mark">R</span> RunProgress</a>
     <span class="header-note">Your training, made clearer.</span>
   </header>
-
   <main class="page-shell">
     <section class="hero">
       <p class="eyebrow">RUN SMARTER · SEE YOUR PROGRESS</p>
@@ -22,12 +21,8 @@
       <a class="primary-link" href="#tracker">Explore your dashboard <span aria-hidden="true">↓</span></a>
       <div class="hero-stamp" aria-hidden="true"><span>ONE RUN</span><strong>AT A<br>TIME</strong></div>
     </section>
-
     <section class="story-section" id="the-problem">
-      <div class="section-heading">
-        <p class="eyebrow">01 / THE PROBLEM</p>
-        <h2>The problem</h2>
-      </div>
+      <div class="section-heading"><p class="eyebrow">01 / THE PROBLEM</p><h2>The problem</h2></div>
       <div class="reflection-card">
         <p class="placeholder-note">YOUR WORDS GO HERE</p>
         <p><strong>The problem:</strong> [Write your own three-line problem statement here.]</p>
@@ -35,92 +30,47 @@
         <p><strong>What “fixed” looks like:</strong> [Explain how you would know the problem has improved.]</p>
       </div>
     </section>
-
     <section class="tool-section" id="tracker">
-      <div class="section-heading">
-        <p class="eyebrow">02 / THE SOLUTION</p>
-        <h2>Your running dashboard</h2>
-        <p class="section-intro">Add your workouts and let the numbers show you how your training is developing.</p>
-      </div>
-
+      <div class="section-heading"><p class="eyebrow">02 / THE SOLUTION</p><h2>Your running dashboard</h2><p class="section-intro">Add your workouts and let the numbers show you how your training is developing.</p></div>
       <div class="stats-grid" aria-live="polite">
-        <article class="stat-card">
-          <span class="stat-label">TOTAL DISTANCE</span>
-          <strong id="total-distance">0.0 <small>km</small></strong>
-          <span class="stat-foot">All recorded runs</span>
-        </article>
-        <article class="stat-card">
-          <span class="stat-label">WORKOUTS</span>
-          <strong id="total-workouts">0</strong>
-          <span class="stat-foot">Sessions recorded</span>
-        </article>
-        <article class="stat-card stat-card-yellow">
-          <span class="stat-label">AVERAGE PACE</span>
-          <strong id="average-pace">—</strong>
-          <span class="stat-foot">Minutes per kilometer</span>
-        </article>
+        <article class="stat-card"><span class="stat-label">TOTAL DISTANCE</span><strong id="total-distance">0.0 <small>km</small></strong><span class="stat-foot">All recorded runs</span></article>
+        <article class="stat-card"><span class="stat-label">WORKOUTS</span><strong id="total-workouts">0</strong><span class="stat-foot">Sessions recorded</span></article>
+        <article class="stat-card stat-card-yellow"><span class="stat-label">AVERAGE PACE</span><strong id="average-pace">—</strong><span class="stat-foot">Minutes per kilometer</span></article>
       </div>
-
       <div class="dashboard-grid">
         <section class="panel form-panel">
-          <div class="panel-heading">
-            <div><p class="eyebrow">ADD A SESSION</p><h3>Log a workout</h3></div>
-            <span class="panel-icon" aria-hidden="true">＋</span>
-          </div>
+          <div class="panel-heading"><div><p class="eyebrow">ADD A SESSION</p><h3>Log a workout</h3></div><span class="panel-icon" aria-hidden="true">＋</span></div>
           <form id="workout-form">
-            <label for="workout-date">Date</label>
-            <input id="workout-date" name="date" type="date" required>
+            <label for="workout-date">Date</label><input id="workout-date" name="date" type="date" required>
             <label for="workout-type">Workout type</label>
-            <select id="workout-type" name="type">
-              <option>Easy Run</option>
-              <option>Workout</option>
-              <option>Long Run</option>
-              <option>Race</option>
-              <option>Other</option>
-            </select>
+            <select id="workout-type" name="type"><option>Easy Run</option><option>Workout</option><option>Long Run</option><option>Race</option><option>Other</option></select>
             <div class="form-row">
               <div><label for="distance">Distance (km)</label><input id="distance" name="distance" type="number" min="0.1" max="300" step="0.1" placeholder="e.g. 8.5" required></div>
-              <div><label for="duration">Time (minutes)</label><input id="duration" name="duration" type="number" min="0.1" max="1440" step="0.1" placeholder="e.g. 42" required></div>
+              <div class="time-inputs">
+                <label>Time (minutes : seconds)</label>
+                <div class="time-fields"><div><input id="duration-minutes" name="minutes" type="number" min="0" max="1440" step="1" placeholder="40" aria-label="Minutes" required><span>min</span></div><b>:</b><div><input id="duration-seconds" name="seconds" type="number" min="0" max="59" step="1" placeholder="30" aria-label="Seconds" required><span>sec</span></div></div>
+              </div>
             </div>
             <button class="button button-dark" type="submit">Save workout <span aria-hidden="true">↗</span></button>
             <p class="form-message" id="form-message" role="status"></p>
           </form>
           <p class="privacy-note">Your entries stay in this browser on this device.</p>
         </section>
-
         <section class="panel chart-panel">
-          <div class="panel-heading">
-            <div><p class="eyebrow">YOUR TRAINING</p><h3>Distance over time</h3></div>
-            <span class="chart-unit">KM / WEEK</span>
-          </div>
+          <div class="panel-heading"><div><p class="eyebrow">YOUR TRAINING</p><h3>Distance over time</h3></div><span class="chart-unit">KM / WEEK</span></div>
           <p class="chart-description">Your recorded running distance across the last six weeks.</p>
-          <div class="bar-chart" id="weekly-chart" role="img" aria-label="Weekly running distance chart">
-            <p class="empty-chart">Add a workout to start seeing your progress.</p>
-          </div>
+          <div class="bar-chart" id="weekly-chart" role="img" aria-label="Weekly running distance chart"><p class="empty-chart">Add a workout to start seeing your progress.</p></div>
           <div class="chart-legend"><span><i></i> Total kilometers</span><span id="chart-total">0 km recorded</span></div>
         </section>
       </div>
-
       <section class="panel history-panel">
-        <div class="panel-heading">
-          <div><p class="eyebrow">YOUR LOG</p><h3>Recent workouts</h3></div>
-          <span class="history-count" id="history-count">0 sessions</span>
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>DATE</th><th>TYPE</th><th>DISTANCE</th><th>TIME</th><th>PACE</th><th></th></tr></thead>
-            <tbody id="workout-list"><tr><td colspan="6" class="empty-row">Your workouts will appear here after you add one.</td></tr></tbody>
-          </table>
-        </div>
+        <div class="panel-heading"><div><p class="eyebrow">YOUR LOG</p><h3>Recent workouts</h3></div><span class="history-count" id="history-count">0 sessions</span></div>
+        <div class="table-wrap"><table><thead><tr><th>DATE</th><th>TYPE</th><th>DISTANCE</th><th>TIME</th><th>PACE</th><th></th></tr></thead><tbody id="workout-list"><tr><td colspan="6" class="empty-row">Your workouts will appear here after you add one.</td></tr></tbody></table></div>
       </section>
       <p class="tool-disclaimer">RunProgress is a simple workout log and reflection tool. It does not replace advice from a coach or medical professional.</p>
     </section>
-
     <section class="story-section takeaway-section" id="did-it-work">
-      <div class="section-heading">
-        <p class="eyebrow">03 / DID IT WORK?</p>
-        <h2>What I learned</h2>
-      </div>
+      <div class="section-heading"><p class="eyebrow">03 / DID IT WORK?</p><h2>What I learned</h2></div>
       <div class="reflection-card reflection-card-yellow">
         <p class="placeholder-note">COMPLETE THIS AFTER TESTING</p>
         <p><strong>How it was used, and by whom:</strong> [Describe who tested RunProgress and what they tried.]</p>
@@ -129,11 +79,6 @@
       </div>
     </section>
   </main>
-
-  <footer class="site-footer">
-    <a class="brand" href="#"><span class="brand-mark">R</span> RunProgress</a>
-    <p>BMIS 235 · Final Project</p>
-    <p class="student-name">Emma Taggi Padro</p>
-  </footer>
+  <footer class="site-footer"><a class="brand" href="#"><span class="brand-mark">R</span> RunProgress</a><p>BMIS 235 · Final Project</p><p class="student-name">Emma Taggi Padro</p></footer>
 </body>
 </html>
