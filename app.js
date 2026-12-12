@@ -24,6 +24,12 @@ function formatPace(value) {
   const seconds = Math.round((value - minutes) * 60);
   return minutes + ":" + String(seconds).padStart(2, "0") + " /km";
 }
+function formatDuration(value) {
+  const totalSeconds = Math.round(value * 60);
+  const minutes = Math.floor(totalSeconds / 60);
+  const seconds = totalSeconds % 60;
+  return minutes + ":" + String(seconds).padStart(2, "0");
+}
 function render() {
   const totalDistance = workouts.reduce((sum, w) => sum + w.distance, 0);
   const totalTime = workouts.reduce((sum, w) => sum + w.duration, 0);
@@ -32,16 +38,14 @@ function render() {
   document.getElementById("average-pace").textContent = totalDistance ? formatPace(totalTime / totalDistance) : "—";
   document.getElementById("history-count").textContent = workouts.length + (workouts.length === 1 ? " session" : " sessions");
   document.getElementById("chart-total").textContent = totalDistance.toFixed(1) + " km recorded";
-
   const list = document.getElementById("workout-list");
   const sorted = [...workouts].sort((a, b) => b.date.localeCompare(a.date));
   if (!sorted.length) {
     list.innerHTML = '<tr><td colspan="6" class="empty-row">Your workouts will appear here after you add one.</td></tr>';
   } else {
     list.innerHTML = sorted.map(w => {
-      const originalIndex = workouts.findIndex(item => item.id === w.id);
       const date = new Date(w.date + "T12:00:00").toLocaleDateString(undefined, {month:"short", day:"numeric", year:"numeric"});
-      return '<tr><td>' + date + '</td><td>' + escapeHtml(w.type) + '</td><td>' + w.distance.toFixed(1) + ' km</td><td>' + w.duration.toFixed(1) + ' min</td><td>' + formatPace(paceFor(w)) + '</td><td><button class="delete-button" type="button" data-delete="' + escapeHtml(w.id) + '" aria-label="Delete workout">Delete</button></td></tr>';
+      return '<tr><td>' + date + '</td><td>' + escapeHtml(w.type) + '</td><td>' + w.distance.toFixed(1) + ' km</td><td>' + formatDuration(w.duration) + '</td><td>' + formatPace(paceFor(w)) + '</td><td><button class="delete-button" type="button" data-delete="' + escapeHtml(w.id) + '" aria-label="Delete workout">Delete</button></td></tr>';
     }).join("");
   }
   renderChart();
@@ -75,9 +79,11 @@ form.addEventListener("submit", event => {
   event.preventDefault();
   const data = new FormData(form);
   const distance = Number(data.get("distance"));
-  const duration = Number(data.get("duration"));
-  if (!Number.isFinite(distance) || distance <= 0 || !Number.isFinite(duration) || duration <= 0) {
-    message.textContent = "Please enter a distance and time greater than zero.";
+  const minutes = Number(data.get("minutes"));
+  const seconds = Number(data.get("seconds"));
+  const duration = minutes + seconds / 60;
+  if (!Number.isFinite(distance) || distance <= 0 || !Number.isFinite(minutes) || minutes < 0 || !Number.isInteger(minutes) || !Number.isFinite(seconds) || seconds < 0 || seconds > 59 || !Number.isInteger(seconds) || duration <= 0) {
+    message.textContent = "Enter a valid distance and time. Seconds must be between 0 and 59.";
     return;
   }
   workouts.push({
@@ -99,5 +105,6 @@ document.getElementById("workout-list").addEventListener("click", event => {
   workouts = workouts.filter(w => w.id !== button.dataset.delete);
   saveWorkouts();
   render();
+  message.textContent = "Workout deleted.";
 });
 render();
