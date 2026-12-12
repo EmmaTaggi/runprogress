@@ -4,34 +4,51 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="RunProgress helps runners record workouts and understand their training progress.">
-  <title>RunProgress | Understand your training</title>
+  <title>RunProgress | BMIS 235 Final Project</title>
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
 </head>
 <body>
-  <header class="site-header">
-    <a class="brand" href="#" aria-label="RunProgress home"><span class="brand-mark">R</span> RunProgress</a>
-    <span class="header-note">Your training, made clearer.</span>
+  <header class="presentation-header">
+    <h1>Emma Taggi Padro</h1>
+    <p>BMIS 235 · Final Project</p>
   </header>
-  <main class="page-shell">
-    <section class="hero">
-      <p class="eyebrow">RUN SMARTER · SEE YOUR PROGRESS</p>
-      <h1>Every run tells<br><span>a story.</span></h1>
-      <p class="hero-copy">Keep your workouts in one place, understand your training, and celebrate the progress you make one run at a time.</p>
-      <a class="primary-link" href="#tracker">Explore your dashboard <span aria-hidden="true">↓</span></a>
-      <div class="hero-stamp" aria-hidden="true"><span>ONE RUN</span><strong>AT A<br>TIME</strong></div>
-    </section>
-    <section class="story-section" id="the-problem">
-      <div class="section-heading"><p class="eyebrow">01 / THE PROBLEM</p><h2>The problem</h2></div>
-      <div class="reflection-card">
-        <p class="placeholder-note">YOUR WORDS GO HERE</p>
-        <p><strong>The problem:</strong> [Write your own three-line problem statement here.]</p>
-        <p><strong>How I found it:</strong> [Explain what you noticed and how you know this is a real problem.]</p>
-        <p><strong>What “fixed” looks like:</strong> [Explain how you would know the problem has improved.]</p>
+  <main class="presentation-page">
+    <section class="presentation-top" aria-label="Project overview">
+      <div class="problem-column" id="the-problem">
+        <article class="problem-point">
+          <h2>The problem</h2>
+          <p>[In your own words: What is difficult or missing for runners, and who has this problem?]</p>
+        </article>
+        <article class="problem-point">
+          <h2>How I found it</h2>
+          <p>[In your own words: What did you notice, and how do you know this is a real problem?]</p>
+        </article>
+        <article class="problem-point">
+          <h2>What “fixed” looks like</h2>
+          <p>[In your own words: How would you know your solution worked?]</p>
+        </article>
+      </div>
+      <div class="presentation-cards">
+        <a class="presentation-card solution-card" href="#tracker">
+          <span>Card 1</span>
+          <strong>The solution <b aria-hidden="true">→</b></strong>
+          <p>Open RunProgress and see the workout tracker and training analytics.</p>
+        </a>
+        <a class="presentation-card takeaway-card" href="#did-it-work">
+          <span>Card 2</span>
+          <strong>Takeaways <b aria-hidden="true">→</b></strong>
+          <p>What I learned, what was hardest, and what I improved after testing.</p>
+        </a>
       </div>
     </section>
+
     <section class="tool-section" id="tracker">
-      <div class="section-heading"><p class="eyebrow">02 / THE SOLUTION</p><h2>Your running dashboard</h2><p class="section-intro">Add your workouts and let the numbers show you how your training is developing.</p></div>
+      <div class="tool-title">
+        <p class="eyebrow">THE SOLUTION · RUNPROGRESS</p>
+        <h2>Your running dashboard</h2>
+        <p class="section-intro">Record your runs and use the numbers to understand your training over time.</p>
+      </div>
       <div class="stats-grid" aria-live="polite">
         <article class="stat-card"><span class="stat-label">TOTAL DISTANCE</span><strong id="total-distance">0.0 <small>km</small></strong><span class="stat-foot">All recorded runs</span></article>
         <article class="stat-card"><span class="stat-label">WORKOUTS</span><strong id="total-workouts">0</strong><span class="stat-foot">Sessions recorded</span></article>
@@ -45,12 +62,13 @@
             <label for="workout-type">Workout type</label>
             <select id="workout-type" name="type"><option>Easy Run</option><option>Workout</option><option>Long Run</option><option>Race</option><option>Other</option></select>
             <div class="form-row">
-              <div><label for="distance">Distance (km)</label><input id="distance" name="distance" type="number" min="0.1" max="300" step="0.1" placeholder="e.g. 8.5" required></div>
+              <div><label for="distance">Distance (km)</label><input id="distance" name="distance" type="number" min="0.1" max="300" step="0.1" placeholder="e.g. 8" required></div>
               <div class="time-inputs">
                 <label>Time (minutes : seconds)</label>
-                <div class="time-fields"><div><input id="duration-minutes" name="minutes" type="number" min="0" max="1440" step="1" placeholder="40" aria-label="Minutes" required><span>min</span></div><b>:</b><div><input id="duration-seconds" name="seconds" type="number" min="0" max="59" step="1" value="0" placeholder="30" aria-label="Seconds" required><span>sec</span></div></div>
+                <div class="time-fields"><div><input id="duration-minutes" name="minutes" type="number" min="0" max="1440" step="1" placeholder="32" aria-label="Minutes" required><span>min</span></div><b>:</b><div><input id="duration-seconds" name="seconds" type="number" min="0" max="59" step="1" value="0" placeholder="00" aria-label="Seconds" required><span>sec</span></div></div>
               </div>
             </div>
+            <p class="input-example">Example: 8 km at 4:00/km = 32:00 total time.</p>
             <button class="button button-dark" type="submit">Save workout <span aria-hidden="true">↗</span></button>
             <p class="form-message" id="form-message" role="status"></p>
           </form>
@@ -65,20 +83,22 @@
       </div>
       <section class="panel history-panel">
         <div class="panel-heading"><div><p class="eyebrow">YOUR LOG</p><h3>Recent workouts</h3></div><span class="history-count" id="history-count">0 sessions</span></div>
-        <div class="table-wrap"><table><thead><tr><th>DATE</th><th>TYPE</th><th>DISTANCE</th><th>TIME</th><th>PACE</th><th></th></tr></thead><tbody id="workout-list"><tr><td colspan="6" class="empty-row">Your workouts will appear here after you add one.</td></tr></tbody></table></div>
+        <p class="history-help">To remove a test or incorrect entry, use the pink Delete button in the last column. On a small screen, swipe the table sideways to see it.</p>
+        <div class="table-wrap"><table><thead><tr><th>DATE</th><th>TYPE</th><th>DISTANCE</th><th>TIME</th><th>PACE</th><th>ACTION</th></tr></thead><tbody id="workout-list"><tr><td colspan="6" class="empty-row">Your workouts will appear here after you add one.</td></tr></tbody></table></div>
       </section>
       <p class="tool-disclaimer">RunProgress is a simple workout log and reflection tool. It does not replace advice from a coach or medical professional.</p>
     </section>
-    <section class="story-section takeaway-section" id="did-it-work">
-      <div class="section-heading"><p class="eyebrow">03 / DID IT WORK?</p><h2>What I learned</h2></div>
-      <div class="reflection-card reflection-card-yellow">
-        <p class="placeholder-note">COMPLETE THIS AFTER TESTING</p>
-        <p><strong>How it was used, and by whom:</strong> [Describe who tested RunProgress and what they tried.]</p>
-        <p><strong>Did it fix the problem? How do you know?</strong> [Explain what worked and what feedback or evidence you received.]</p>
-        <p><strong>What I changed after testing:</strong> [Describe at least one improvement you made based on the test.]</p>
+
+    <section class="takeaways-section" id="did-it-work">
+      <p class="eyebrow">DID IT WORK? · WHAT I LEARNED</p>
+      <h2>Takeaways</h2>
+      <div class="takeaway-prompts">
+        <article><h3>How it was used, and by whom</h3><p>[After testing, describe who used RunProgress and what they tried.]</p></article>
+        <article><h3>Did it fix the problem? How do you know?</h3><p>[Explain what worked and what you observed or learned from the test.]</p></article>
+        <article><h3>What I changed after testing</h3><p>[Describe the change you made: separating the time into minutes and seconds to make workout entry clearer.]</p></article>
       </div>
     </section>
   </main>
-  <footer class="site-footer"><a class="brand" href="#"><span class="brand-mark">R</span> RunProgress</a><p>BMIS 235 · Final Project</p><p class="student-name">Emma Taggi Padro</p></footer>
+  <footer class="presentation-footer"><strong>Emma Taggi Padro</strong><span>BMIS 235 · Final Project</span></footer>
 </body>
 </html>
