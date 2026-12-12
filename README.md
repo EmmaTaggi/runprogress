@@ -1,2 +1,2 @@
 # run progress
-A tool to help runners get faster
+A running progress tracker that helps athletes understand their training data and monitor performance over time.
