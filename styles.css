@@ -118,3 +118,5 @@ th:last-child,td:last-child{position:sticky;right:0;background:#fff;text-align:c
   font-weight:800;
 }
 .back-home:hover{background:#c8799d;color:#fff}
+
+.did-it-work-home { grid-column: 1 / -1; }
