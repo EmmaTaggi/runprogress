@@ -98,3 +98,23 @@ th:last-child,td:last-child{position:sticky;right:0;background:#fff;text-align:c
 
 /* Keep the home overview's two-column layout while it is the active screen. */
 .presentation-top.screen.active{display:grid}
+
+
+/* Make the Back Home control impossible to miss on the solution and takeaways screens. */
+.back-home{
+  position:sticky;
+  top:12px;
+  z-index:20;
+  display:inline-flex;
+  min-height:48px;
+  margin:0 0 22px;
+  padding:12px 22px;
+  border:2px solid #b96f91;
+  border-radius:999px;
+  background:#d98eaf;
+  color:#fff;
+  box-shadow:0 4px 14px rgba(117,65,89,.18);
+  font-size:14px;
+  font-weight:800;
+}
+.back-home:hover{background:#c8799d;color:#fff}
