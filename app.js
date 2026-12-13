@@ -1,3 +1,30 @@
+
+// Presentation navigation: home, solution, and takeaways are separate screens.
+const homeScreen = document.getElementById("home-screen");
+const solutionScreen = document.getElementById("tracker");
+const takeawaysScreen = document.getElementById("did-it-work");
+function showPresentationScreen(screen) {
+  [homeScreen, solutionScreen, takeawaysScreen].forEach(item => item.classList.remove("active"));
+  screen.classList.add("active");
+  window.scrollTo({top: 0, behavior: "smooth"});
+}
+document.querySelector(".solution-card").addEventListener("click", event => {
+  event.preventDefault();
+  showPresentationScreen(solutionScreen);
+  history.replaceState(null, "", "#tracker");
+});
+document.querySelector(".takeaway-card").addEventListener("click", event => {
+  event.preventDefault();
+  showPresentationScreen(takeawaysScreen);
+  history.replaceState(null, "", "#did-it-work");
+});
+document.querySelectorAll("[data-back-home]").forEach(button => {
+  button.addEventListener("click", () => {
+    showPresentationScreen(homeScreen);
+    history.replaceState(null, "", "#home");
+  });
+});
+
 const STORAGE_KEY = "runprogress-workouts-v1";
 const form = document.getElementById("workout-form");
 const dateInput = document.getElementById("workout-date");
