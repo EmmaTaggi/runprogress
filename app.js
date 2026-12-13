@@ -18,11 +18,13 @@ document.querySelector(".takeaway-card").addEventListener("click", event => {
   showPresentationScreen(takeawaysScreen);
   history.replaceState(null, "", "#did-it-work");
 });
-document.querySelectorAll("[data-back-home]").forEach(button => {
-  button.addEventListener("click", () => {
-    showPresentationScreen(homeScreen);
-    history.replaceState(null, "", "#home");
-  });
+// Use event delegation so the Back Home buttons always work.
+document.addEventListener("click", event => {
+  const backButton = event.target.closest("[data-back-home]");
+  if (!backButton) return;
+  event.preventDefault();
+  showPresentationScreen(homeScreen);
+  history.replaceState(null, "", window.location.pathname + window.location.search + "#home");
 });
 
 const STORAGE_KEY = "runprogress-workouts-v1";
