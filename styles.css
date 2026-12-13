@@ -95,3 +95,6 @@ th:last-child,td:last-child{position:sticky;right:0;background:#fff;text-align:c
 .screen.active{display:block}
 .back-home{display:inline-flex;align-items:center;gap:8px;margin:0 0 24px;padding:10px 16px;border:1px solid var(--pink-deep);border-radius:999px;background:#fff;color:var(--plum);font:700 12px 'DM Sans',sans-serif;cursor:pointer}
 .back-home:hover{background:var(--pink)}
+
+/* Keep the home overview's two-column layout while it is the active screen. */
+.presentation-top.screen.active{display:grid}
